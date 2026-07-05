@@ -1,0 +1,27 @@
+#!/bin/bash
+# =============================================
+# Configuration file for Linux Health Monitor
+# Copy this file to config.sh and fill in your values
+# =============================================
+
+# --- Thresholds ---
+CPU_THRESHOLD=80        # percent
+MEM_THRESHOLD=80         # percent
+DISK_THRESHOLD=90        # percent
+FAILED_LOGIN_THRESHOLD=5 # count within monitoring window
+
+# --- Paths ---
+LOG_DIR="$HOME/linux-health-monitor/logs"
+LOG_FILE="$LOG_DIR/health_monitor.log"
+ALERT_LOG_FILE="$LOG_DIR/alerts.log"
+
+# --- Slack Alerting ---
+# Create an Incoming Webhook in Slack (Apps > Incoming Webhooks) and paste the URL below.
+SLACK_WEBHOOK_URL=""   # e.g. https://hooks.slack.com/services/XXXX/XXXX/XXXX
+
+# --- Email Alerting (optional, requires mailutils/mailx installed) ---
+ENABLE_EMAIL_ALERTS=false
+ALERT_EMAIL="you@example.com"
+
+# --- Auth log location (varies by distro) ---
+AUTH_LOG="/var/log/auth.log"
